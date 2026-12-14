@@ -1,0 +1,13 @@
+{
+  "name": "agy-usage",
+  "displayName": "AGY Token Usage",
+  "description": "All-time Antigravity token usage telemetry across all local conversations with a Pink Sakura dashboard.",
+  "version": "1.0.0",
+  "author": "Megumii",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Megumiiiiii/agy-usage.git"
+  },
+  "homepage": "https://github.com/Megumiiiiii/agy-usage#readme",
+  "logo": "assets/icon.svg"
+}

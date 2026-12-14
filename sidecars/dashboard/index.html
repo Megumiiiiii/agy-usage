@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>AGY Token Usage</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      /* Pink Sakura — Light & Dark palettes */
+      --bg: light-dark(#fff6f9, #120b12);
+      --bg-glow-1: light-dark(rgba(255, 143, 184, 0.34), rgba(255, 117, 168, 0.22));
+      --bg-glow-2: light-dark(rgba(255, 194, 217, 0.38), rgba(214, 128, 255, 0.16));
+      --bg-glow-3: light-dark(rgba(255, 179, 207, 0.28), rgba(255, 158, 198, 0.14));
+      --card: light-dark(rgba(255, 255, 255, 0.78), rgba(30, 19, 31, 0.72));
+      --inset: light-dark(rgba(255, 232, 241, 0.65), rgba(20, 12, 21, 0.78));
+      --border: light-dark(rgba(230, 96, 145, 0.24), rgba(255, 158, 198, 0.22));
+      --border-soft: light-dark(rgba(230, 96, 145, 0.14), rgba(255, 158, 198, 0.12));
+      --specular: light-dark(rgba(255, 255, 255, 0.85), rgba(255, 209, 227, 0.18));
+      --fg: light-dark(#3b1526, #fff0f6);
+      --muted: light-dark(#7d465f, #cfa7b9);
+      --subtle: light-dark(#a46d86, #966d81);
+
+      --sakura: light-dark(#e64980, #ff8fb8);
+      --sakura-deep: light-dark(#c2255c, #ff6b9d);
+      --blush: light-dark(#f06595, #ffb3cf);
+      --petal: light-dark(#d6336c, #ffd1e3);
+      --lavender: light-dark(#9c36b5, #e0aaff);
+      --peach: light-dark(#e8590c, #ffa8a8);
+      --mint: light-dark(#2b8a3e, #69db7c);
+
+      scrollbar-color: light-dark(#f3a6c2, #6b3b52) transparent;
+      scrollbar-width: thin;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(28rem 22rem at 12% 4%, var(--bg-glow-1), transparent 65%),
+        radial-gradient(26rem 22rem at 92% 18%, var(--bg-glow-2), transparent 65%),
+        radial-gradient(24rem 20rem at 55% 95%, var(--bg-glow-3), transparent 68%);
+      color: var(--fg);
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: "JetBrains Mono", "Cascadia Code", ui-monospace, monospace; }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .sakura-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--sakura-deep), var(--blush));
+      box-shadow: 0 4px 14px rgba(255, 107, 157, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      flex-shrink: 0;
+    }
+    .title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(14px);
+      transition: border-color 140ms ease, transform 140ms ease;
+    }
+    .btn:hover {
+      border-color: var(--sakura);
+      transform: translateY(-1px);
+    }
+
+    .range-bar {
+      display: inline-flex;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--inset);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      backdrop-filter: blur(12px);
+    }
+    .range-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+    .range-btn.active {
+      background: linear-gradient(135deg, var(--sakura-deep), var(--sakura));
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(255, 107, 157, 0.38);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      backdrop-filter: blur(20px) saturate(165%);
+      -webkit-backdrop-filter: blur(20px) saturate(165%);
+      box-shadow:
+        inset 0 1px 0 var(--specular),
+        0 8px 24px -10px rgba(194, 37, 92, 0.22);
+    }
+    .card-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--fg);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hero-num {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      background: linear-gradient(120deg, var(--fg) 15%, var(--sakura) 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .kpi {
+      background: var(--inset);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 9px 11px;
+    }
+    .kpi-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .kpi-val {
+      font-size: 15px;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+
+    .chart-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .legend {
+      display: flex;
+      gap: 12px;
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 8px; height: 8px; border-radius: 3px; display: inline-block; }
+
+    .row {
+      padding: 8px 0;
+      border-top: 1px solid var(--border-soft);
+    }
+    .row:first-of-type { border-top: 0; padding-top: 2px; }
+    .row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .row-name {
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .row-val {
+      font-weight: 700;
+      white-space: nowrap;
+      font-size: 12px;
+    }
+    .row-sub {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .bar-bg {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--inset);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      box-shadow: 0 0 8px rgba(255, 143, 184, 0.35);
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">
+      <div class="sakura-badge" aria-hidden="true">
+        <!-- Custom 5-petal Pink Sakura SVG -->
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+          <g fill="white">
+            <path d="M12 2.2C13.6 4.4 13.9 7.2 12 9.4C10.1 7.2 10.4 4.4 12 2.2Z" opacity="0.96"/>
+            <path d="M21.3 8.9C19.6 11.1 17.0 12.1 14.3 11.1C15.9 8.7 18.6 8.0 21.3 8.9Z" opacity="0.92"/>
+            <path d="M17.8 20.1C15.2 19.3 13.4 17.2 13.4 14.3C16.2 15.0 17.8 17.3 17.8 20.1Z" opacity="0.9"/>
+            <path d="M6.2 20.1C6.2 17.3 7.8 15.0 10.6 14.3C10.6 17.2 8.8 19.3 6.2 20.1Z" opacity="0.9"/>
+            <path d="M2.7 8.9C5.4 8.0 8.1 8.7 9.7 11.1C7.0 12.1 4.4 11.1 2.7 8.9Z" opacity="0.92"/>
+          </g>
+          <circle cx="12" cy="12.2" r="1.9" fill="#ffe0ec"/>
+        </svg>
+      </div>
+      <div>
+        <div class="title">AGY Token Usage</div>
+        <div class="subtitle" id="since-label">Loading local transcripts…</div>
+      </div>
+    </div>
+    <button class="btn" id="refresh-btn">Refresh</button>
+  </div>
+
+  <div class="range-bar" role="tablist">
+    <button class="range-btn active" data-range="all">All Time</button>
+    <button class="range-btn" data-range="30d">30d</button>
+    <button class="range-btn" data-range="7d">7d</button>
+    <button class="range-btn" data-range="today">Today</button>
+  </div>
+
+  <section class="card">
+    <div class="card-title">
+      <span>Total Tokens Consumed</span>
+      <span class="mono" id="turns-badge" style="font-size:10px;color:var(--sakura)">—</span>
+    </div>
+    <div class="hero-num tabular" id="grand-total">—</div>
+    <div class="hero-meta tabular" id="conv-meta">—</div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Input (Uncached)</div>
+        <div class="kpi-val tabular" id="kpi-input" style="color:var(--sakura-deep)">—</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Cache Read</div>
+        <div class="kpi-val tabular" id="kpi-cache" style="color:var(--sakura)">—</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Output</div>
+        <div class="kpi-val tabular" id="kpi-output" style="color:var(--lavender)">—</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Cache Hit Rate</div>
+        <div class="kpi-val tabular" id="kpi-hit" style="color:var(--mint)">—</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-title">
+      <span>Daily Token Timeline</span>
+      <span id="daily-hover" class="tabular" style="font-size:10px;color:var(--muted)">Hover bar for details</span>
+    </div>
+    <div class="chart-wrap" id="daily-chart"></div>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--sakura)"></i>Cache Read</span>
+      <span><i class="dot" style="background:var(--sakura-deep)"></i>Input</span>
+      <span><i class="dot" style="background:var(--lavender)"></i>Output</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-title"><span>By Model</span></div>
+    <div id="models-list"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-title"><span>Top Conversations</span></div>
+    <div id="convs-list"></div>
+  </section>
+
+  <script>
+    const MODEL_COLORS = ["#ff6b9d", "#ff8fb8", "#e0aaff", "#ffb3cf", "#ffa8a8", "#f783ac"];
+    let currentRange = "all";
+
+    function fmtNum(n) {
+      if (n >= 1e9) return (n / 1e9).toFixed(2) + "B";
+      if (n >= 1e6) return (n / 1e6).toFixed(2) + "M";
+      if (n >= 1e3) return (n / 1e3).toFixed(1) + "K";
+      return String(n || 0);
+    }
+
+    function fmtExact(n) {
+      return Number(n || 0).toLocaleString();
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function renderDailyChart(daily) {
+      const wrap = document.getElementById("daily-chart");
+      const hoverEl = document.getElementById("daily-hover");
+      if (!daily || daily.length === 0) {
+        wrap.innerHTML = '<div style="font-size:11px;color:var(--muted);padding:18px 0;text-align:center;">No usage in this range.</div>';
+        return;
+      }
+
+      const slice = daily.slice(-24);
+      const maxVal = Math.max(...slice.map((d) => d.total), 1);
+      const barW = 14;
+      const gap = 5;
+      const w = Math.max(260, slice.length * (barW + gap) + 8);
+      const h = 110;
+
+      const bars = slice.map((d, i) => {
+        const x = 4 + i * (barW + gap);
+        const totalH = Math.max(3, Math.round((d.total / maxVal) * (h - 16)));
+        const cacheH = Math.round((d.cacheRead / Math.max(d.total, 1)) * totalH);
+        const inputH = Math.round((d.input / Math.max(d.total, 1)) * totalH);
+        const outputH = Math.max(totalH - cacheH - inputH, 0);
+
+        const yOut = h - 14 - totalH;
+        const yIn = yOut + outputH;
+        const yCache = yIn + inputH;
+
+        return `
+          <g class="day-bar" data-idx="${i}" style="cursor:pointer">
+            <rect x="${x}" y="${yOut}" width="${barW}" height="${outputH}" rx="2.5" fill="var(--lavender)" />
+            <rect x="${x}" y="${yIn}" width="${barW}" height="${inputH}" fill="var(--sakura-deep)" />
+            <rect x="${x}" y="${yCache}" width="${barW}" height="${cacheH}" rx="2.5" fill="var(--sakura)" />
+          </g>
+        `;
+      }).join("");
+
+      const firstDay = slice[0].day.slice(5);
+      const lastDay = slice[slice.length - 1].day.slice(5);
+
+      wrap.innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:118px;display:block">
+          ${bars}
+          <text x="4" y="${h - 2}" fill="var(--subtle)" font-size="9">${firstDay}</text>
+          <text x="${w - 4}" y="${h - 2}" text-anchor="end" fill="var(--subtle)" font-size="9">${lastDay}</text>
+        </svg>
+      `;
+
+      wrap.querySelectorAll(".day-bar").forEach((el) => {
+        el.addEventListener("mouseenter", () => {
+          const d = slice[Number(el.dataset.idx)];
+          hoverEl.textContent = `${d.day}: ${fmtNum(d.total)} (${d.turns} turns)`;
+        });
+        el.addEventListener("mouseleave", () => {
+          hoverEl.textContent = "Hover bar for details";
+        });
+      });
+    }
+
+    async function loadUsage(range = currentRange) {
+      currentRange = range;
+      const res = await fetch(`./api/usage?range=${encodeURIComponent(range)}`);
+      const data = await res.json();
+      const t = data.totals;
+
+      document.getElementById("grand-total").textContent = fmtNum(t.grandTotal);
+      document.getElementById("grand-total").title = `${fmtExact(t.grandTotal)} tokens`;
+      document.getElementById("turns-badge").textContent = `${fmtExact(t.turns)} turns`;
+      document.getElementById("conv-meta").textContent =
+        `${t.conversations} conversations · ${t.activeDays} active days · ${fmtExact(t.grandTotal)} exact tokens`;
+
+      document.getElementById("since-label").textContent = data.since
+        ? `Tracking since ${new Date(data.since).toLocaleDateString()}`
+        : "No local transcripts found";
+
+      document.getElementById("kpi-input").textContent = fmtNum(t.input);
+      document.getElementById("kpi-cache").textContent = fmtNum(t.cacheRead);
+      document.getElementById("kpi-output").textContent = fmtNum(t.output);
+      document.getElementById("kpi-hit").textContent = `${t.cacheHitRate}%`;
+
+      renderDailyChart(data.daily);
+
+      const maxModel = Math.max(...data.models.map((m) => m.total), 1);
+      document.getElementById("models-list").innerHTML = data.models.length
+        ? data.models.map((m, i) => {
+            const pct = Math.max(2, Math.round((m.total / maxModel) * 100));
+            const color = MODEL_COLORS[i % MODEL_COLORS.length];
+            return `
+              <div class="row">
+                <div class="row-top">
+                  <span class="row-name mono">${escapeHtml(m.model)}</span>
+                  <span class="row-val tabular" style="color:${color}">${fmtNum(m.total)}</span>
+                </div>
+                <div class="row-sub tabular">
+                  <span>${m.turns} turns · ${m.cacheHitRate}% cache hit</span>
+                  <span>in ${fmtNum(m.input)} · out ${fmtNum(m.output)}</span>
+                </div>
+                <div class="bar-bg"><div class="bar-fill" style="width:${pct}%;background:${color}"></div></div>
+              </div>
+            `;
+          }).join("")
+        : '<div style="font-size:11px;color:var(--muted)">No model data.</div>';
+
+      document.getElementById("convs-list").innerHTML = data.topConversations.length
+        ? data.topConversations.slice(0, 12).map((c) => `
+            <div class="row">
+              <div class="row-top">
+                <span class="row-name" title="${escapeHtml(c.title)}">${escapeHtml(c.title)}</span>
+                <span class="row-val tabular" style="color:var(--sakura)">${fmtNum(c.total)}</span>
+              </div>
+              <div class="row-sub tabular">
+                <span>${c.turns} turns · ${new Date(c.lastActive).toLocaleDateString()}</span>
+                <span>in ${fmtNum(c.input)} · cache ${fmtNum(c.cacheRead)} · out ${fmtNum(c.output)}</span>
+              </div>
+            </div>
+          `).join("")
+        : '<div style="font-size:11px;color:var(--muted)">No conversations in this range.</div>';
+    }
+
+    document.querySelectorAll(".range-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".range-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        loadUsage(btn.dataset.range);
+      });
+    });
+
+    document.getElementById("refresh-btn").addEventListener("click", () => loadUsage(currentRange));
+    loadUsage("all");
+  </script>
+</body>
+</html>
